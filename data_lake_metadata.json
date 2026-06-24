@@ -1,0 +1,26 @@
+{
+  "pipeline_name": "Data Lake ETL",
+  "timestamp": "2026-06-24T20:29:19.057527",
+  "version": "1.0",
+  "layers": {
+    "raw": {
+      "location": "s3://data-lake-demo/raw/",
+      "format": "csv",
+      "retention": "1 year"
+    },
+    "processed": {
+      "location": "s3://data-lake-demo/processed/",
+      "format": "csv",
+      "retention": "2 years",
+      "quality_checks": [
+        "null_removal",
+        "type_validation"
+      ]
+    },
+    "analytics": {
+      "location": "s3://data-lake-demo/analytics/",
+      "format": "csv",
+      "sla": "99.9%"
+    }
+  }
+}
